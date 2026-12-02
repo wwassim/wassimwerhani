@@ -82,7 +82,7 @@ const homeTzAbbr =
     return diff > 0 ? `${label} ahead of you` : `${label} behind you`;
   }
 
-  let italyTimeDisplay: HTMLElement | null = null;
+  let homeTimeDisplay: HTMLElement | null = null;
   let visitorTimeDisplay: HTMLElement | null = null;
   let visitorTzDisplay: HTMLElement | null = null;
   let homeTzDisplay: HTMLElement | null = null;
@@ -90,7 +90,7 @@ const homeTzAbbr =
   let formatToggle: HTMLElement | null = null;
 
   function cacheDomRefs() {
-    italyTimeDisplay = document.getElementById("italyTimeDisplay");
+    homeTimeDisplay = document.getElementById("homeTimeDisplay");
     visitorTimeDisplay = document.getElementById("visitorTimeDisplay");
     visitorTzDisplay = document.getElementById("visitorTzDisplay");
     homeTzDisplay = document.getElementById("homeTzDisplay");
@@ -111,13 +111,13 @@ const homeTzAbbr =
     const visitorTime = getCurrentTimeInTimezone(visitorTimezone);
     const use24Hour = uses24HourFormat();
 
-    if (italyTimeDisplay) {
-      italyTimeDisplay.textContent = formatTimeForTimezone(
+    if (homeTimeDisplay) {
+      homeTimeDisplay.textContent = formatTimeForTimezone(
         homeTime,
         homeTimezone,
         use24Hour,
       );
-      italyTimeDisplay.setAttribute("datetime", homeTime.toISOString());
+      homeTimeDisplay.setAttribute("datetime", homeTime.toISOString());
     }
     if (visitorTimeDisplay) {
       visitorTimeDisplay.textContent = formatTimeForTimezone(
@@ -184,7 +184,7 @@ const homeTzAbbr =
       </div>
       <time
         datetime=""
-        id="italyTimeDisplay"
+        id="homeTimeDisplay"
         class="whitespace-nowrap text-2xl font-bold tabular-nums leading-tight md:text-fluid-clock-md lg:text-fluid-clock"
       >
         {formatTimeTo12H(getCurrentTimeInTimezone(SITE.location.timezone))}

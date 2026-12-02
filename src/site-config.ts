@@ -1,4 +1,4 @@
-export const DOMAIN = "gianmarcocavallo.com";
+export const DOMAIN = "wassim-werhani.vercel.app";
 
 export const SITE = {
   site: {
@@ -6,47 +6,27 @@ export const SITE = {
     url: `https://${DOMAIN}/`,
   },
   author: {
-    firstName: "Gianmarco",
-    lastName: "Cavallo",
-    fullName: "Gianmarco Cavallo",
-    shortName: "Gianmarco",
-    jobTitle: "Freelance Full Stack Developer",
-    twitterHandle: "gianmarcocavallo", // without "@"
+    firstName: "Wassim",
+    lastName: "Werhani",
+    fullName: "Wassim Werhani",
+    shortName: "Wassim",
+    jobTitle: "Full-Stack JavaScript Developer",
   },
   location: {
-    countryName: "Italy",
-    countryCode: "IT",
-    timezone: "Europe/Rome",
+    city: "Ben Arous",
+    countryName: "Tunisia",
+    countryCode: "TN",
+    timezone: "Africa/Tunis",
   },
   links: {
-    github: "https://github.com/Ladvace",
-    repo: "https://github.com/Ladvace/astro-bento-portfolio",
-    linkedin: "https://www.linkedin.com/in/gianmarco-cavallo/",
-    medium: "https://ladvace.medium.com/",
-    dribbble: "https://dribbble.com/Ladvace_Jace",
-    behance: "https://www.behance.net/Ladvace",
-    email: `contact@${DOMAIN}`,
+    github: "https://github.com/wwassim",
+    linkedin: "https://www.linkedin.com/in/werhani-wassim-8bb8411a4/",
+    email: "werhaniwassim7@gmail.com",
+    cv: "/WASSIM_WERHANI_CV.pdf",
   },
-  visitedCountries: [
-    "France",
-    "China",
-    "Italy",
-    "Sri Lanka",
-    "Uzbekistan",
-    "Turkey",
-    "Greece",
-    "Malta",
-    "Hungary",
-    "Portugal",
-    "Morocco",
-    "Greece",
-    "Spain",
-    "Netherlands",
-    "Belgium",
-    "Spain",
-  ],
+  languages: ["Arabic", "English", "French", "German"],
   works: {
-    detailPages: false, // case study page per work at /works/<id>
-    descriptions: false,
+    detailPages: true, // case study page per work at /works/<id>
+    descriptions: true,
   },
 };

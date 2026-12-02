@@ -1,19 +1,14 @@
-import { defineConfig, envField, fontProviders } from "astro/config";
+import { defineConfig, fontProviders } from "astro/config";
 import sitemap from "@astrojs/sitemap";
-import netlify from "@astrojs/netlify";
-import { cacheNetlify } from "@astrojs/netlify/cache";
 import robotsTxt from "astro-robots-txt";
 import UnoCSS from "@unocss/astro";
 import icon from "astro-icon";
 
-import solidJs from "@astrojs/solid-js";
 import { remarkReadingTime } from "./src/lib/remark-reading-time.mjs";
-
-import svelte from "@astrojs/svelte";
 
 import { unified } from "@astrojs/markdown-remark";
 
-const envSiteUrl = process.env.SITE_URL ?? "https://gianmarcocavallo.com/";
+const envSiteUrl = process.env.SITE_URL ?? "https://wassim-werhani.vercel.app/";
 const site = envSiteUrl.endsWith("/") ? envSiteUrl : `${envSiteUrl}/`;
 const siteNoTrailingSlash = site.endsWith("/") ? site.slice(0, -1) : site;
 
@@ -62,19 +57,15 @@ export default defineConfig({
   ],
   site,
   integrations: [
-    sitemap({
-      filter: (page) => !page.includes("/guestbook/login"),
-    }),
+    sitemap(),
     robotsTxt({
       sitemap: [
         `${siteNoTrailingSlash}/sitemap-index.xml`,
         `${siteNoTrailingSlash}/sitemap-0.xml`,
       ],
     }),
-    solidJs(),
     UnoCSS({ injectReset: true }),
     icon(),
-    svelte(),
   ],
   markdown: {
     processor: unified({
@@ -84,22 +75,5 @@ export default defineConfig({
   prefetch: {
     prefetchAll: true,
     defaultStrategy: "hover",
-  },
-  env: {
-    schema: {
-      GUESTBOOK_ADMIN_SECRET: envField.string({
-        context: "server",
-        access: "secret",
-        optional: true,
-      }),
-    },
-  },
-  output: "server",
-  adapter: netlify({ middlewareMode: "edge" }),
-  cache: {
-    provider: cacheNetlify(),
-  },
-  vite: {
-    assetsInclude: "**/*.riv",
   },
 });

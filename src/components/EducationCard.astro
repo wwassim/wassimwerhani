@@ -1,0 +1,37 @@
+---
+import Card from "./Card/index.astro";
+
+const education = [
+  {
+    period: "2023 – Present",
+    degree: "Master's in Software Engineering",
+    school: "Higher Institute of Computer Science (ISI), Ariana",
+  },
+  {
+    period: "2020 – 2023",
+    degree: "Bachelor's in Information Systems Development",
+    school: "Higher Institute of Technological Studies (ISET), Kelibia",
+  },
+];
+---
+
+<Card
+  colSpan="md:col-span-1"
+  rowSpan="md:row-span-2"
+  title="Education"
+  padding="p-4 md:p-5"
+>
+  <ul class="flex flex-col gap-2.5 m-0 p-0 list-none">
+    {
+      education.map(({ period, degree, school }) => (
+        <li class="flex flex-col">
+          <span class="text-3xs uppercase tracking-wider text-darkslate-300">
+            {period}
+          </span>
+          <span class="text-sm font-bold leading-snug">{degree}</span>
+          <span class="text-3xs text-darkslate-100 leading-snug">{school}</span>
+        </li>
+      ))
+    }
+  </ul>
+</Card>

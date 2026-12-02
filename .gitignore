@@ -23,5 +23,8 @@ pnpm-debug.log*
 # local database
 .data/
 
+# avatar reference photos (kept local)
+.reference/
+
 # macOS-specific files
 .DS_Store

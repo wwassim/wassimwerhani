@@ -13,7 +13,7 @@ const posts = (await getCollection("blog")).sort(
 ---
 
 <Layout
-  description="Software developer with strong focus on the user experience animations and micro interactions"
+  description={`Notes and articles on full-stack web development by ${SITE.author.fullName}.`}
   title={`${SITE.author.fullName} - Blog`}
 >
   <main

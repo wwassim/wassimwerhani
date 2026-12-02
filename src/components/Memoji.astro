@@ -1,0 +1,342 @@
+---
+import { Image } from "astro:assets";
+import memoji from "../assets/avatar/memoji.webp";
+
+interface Props {
+  id?: string;
+  class?: string;
+  label: string;
+  greetings?: string[];
+}
+
+const { id, class: className, label, greetings = [] } = Astro.props;
+---
+
+<div
+  id={id}
+  class:list={["memoji", className]}
+  data-greetings={JSON.stringify(greetings)}
+  style={`--memoji-mask:url("${memoji.src}")`}
+>
+  <div class="memoji-glow" aria-hidden="true"></div>
+  <div class="memoji-shadow" aria-hidden="true"></div>
+  <div class="memoji-float">
+    <button type="button" class="memoji-tilt" aria-label={`${label}, say hi`}>
+      <Image
+        src={memoji}
+        alt={label}
+        class="memoji-img"
+        widths={[240, 360, 480, 720]}
+        sizes="(min-width: 1024px) 320px, (min-width: 768px) 280px, 200px"
+        loading="eager"
+        fetchpriority="high"
+        draggable="false"
+      />
+      <span class="memoji-sheen" aria-hidden="true"></span>
+    </button>
+  </div>
+  <span class="memoji-bubble" role="status" aria-live="polite"></span>
+</div>
+
+<style>
+  .memoji {
+    --memoji-height: 200px;
+    position: relative;
+    height: var(--memoji-height);
+    aspect-ratio: 830 / 978;
+    perspective: 900px;
+    animation: memoji-enter 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) both paused;
+  }
+
+  :global(html.grid-revealed) .memoji {
+    animation-play-state: running;
+  }
+
+  .memoji-glow {
+    position: absolute;
+    inset: 4% -14% 10%;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--primary-500) 55%, transparent),
+      color-mix(in srgb, var(--primary-500) 18%, transparent) 55%,
+      transparent
+    );
+    filter: blur(18px);
+    animation: memoji-glow 6s ease-in-out infinite;
+    transition: background 0.4s ease;
+  }
+
+  .memoji-shadow {
+    position: absolute;
+    left: 18%;
+    right: 18%;
+    bottom: -6%;
+    height: 7%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(0 0 0 / 0.55), transparent);
+    animation: memoji-shadow 5s ease-in-out infinite;
+  }
+
+  .memoji-float {
+    position: relative;
+    height: 100%;
+    animation: memoji-float 5s ease-in-out infinite;
+  }
+
+  .memoji-tilt {
+    all: unset;
+    position: relative;
+    display: block;
+    height: 100%;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transform: rotateX(var(--memoji-rx, 0deg)) rotateY(var(--memoji-ry, 0deg));
+    will-change: transform;
+  }
+
+  .memoji-tilt:focus-visible {
+    outline: 2px solid var(--primary-500);
+    outline-offset: 6px;
+    border-radius: 1rem;
+  }
+
+  .memoji-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+    filter: drop-shadow(0 14px 22px rgb(0 0 0 / 0.4));
+  }
+
+  .memoji-sheen {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    mask: var(--memoji-mask) center / contain no-repeat;
+    -webkit-mask: var(--memoji-mask) center / contain no-repeat;
+    background: radial-gradient(
+      circle at var(--memoji-sx, 35%) var(--memoji-sy, 25%),
+      rgb(255 255 255 / 0.35),
+      transparent 45%
+    );
+    mix-blend-mode: soft-light;
+    opacity: var(--memoji-sheen, 0);
+    transition: opacity 0.4s ease;
+  }
+
+  .memoji-bubble {
+    position: absolute;
+    top: 4%;
+    left: -6%;
+    z-index: 2;
+    padding: 0.35rem 0.75rem;
+    border-radius: 1rem 1rem 1rem 0.25rem;
+    background: var(--primary-500);
+    color: white;
+    font-family: var(--font-cabinet-grotesk);
+    font-weight: 700;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    box-shadow: 0 8px 20px rgb(0 0 0 / 0.35);
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(6px) scale(0.85);
+    transform-origin: bottom left;
+    transition:
+      opacity 0.2s ease,
+      transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .memoji-bubble.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  @media (min-width: 768px) {
+    .memoji {
+      --memoji-height: 280px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .memoji {
+      --memoji-height: min(320px, 34dvh);
+    }
+  }
+
+  @keyframes memoji-enter {
+    from {
+      opacity: 0;
+      translate: 0 24px;
+      scale: 0.9;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+      scale: 1;
+    }
+  }
+
+  @keyframes memoji-float {
+    0%,
+    100% {
+      translate: 0 -6px;
+    }
+    50% {
+      translate: 0 8px;
+    }
+  }
+
+  @keyframes memoji-shadow {
+    0%,
+    100% {
+      scale: 0.82;
+      opacity: 0.55;
+    }
+    50% {
+      scale: 1;
+      opacity: 0.9;
+    }
+  }
+
+  @keyframes memoji-glow {
+    0%,
+    100% {
+      opacity: 0.75;
+      scale: 0.96;
+    }
+    50% {
+      opacity: 1;
+      scale: 1.04;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .memoji,
+    .memoji-glow,
+    .memoji-shadow,
+    .memoji-float {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  import { prefersReducedMotion } from "../lib/motion-gate";
+  import { HOP, play } from "../lib/sound";
+
+  const MAX_TILT_X = 10;
+  const MAX_TILT_Y = 16;
+  const EASE = 0.12;
+  const BUBBLE_MS = 1600;
+
+  let dispose: (() => void) | null = null;
+
+  function initMemoji(root: HTMLElement) {
+    const tilt = root.querySelector<HTMLElement>(".memoji-tilt")!;
+    const bubble = root.querySelector<HTMLElement>(".memoji-bubble")!;
+    const greetings: string[] = JSON.parse(root.dataset.greetings || "[]");
+    const reduced = prefersReducedMotion();
+    const finePointer = window.matchMedia("(pointer: fine)").matches;
+
+    let target = { x: 0, y: 0 };
+    let current = { x: 0, y: 0 };
+    let rafId: number | null = null;
+    let greetingIndex = 0;
+    let bubbleTimer: ReturnType<typeof setTimeout> | undefined;
+
+    const render = () => {
+      current.x += (target.x - current.x) * EASE;
+      current.y += (target.y - current.y) * EASE;
+      tilt.style.setProperty("--memoji-ry", `${current.x * MAX_TILT_Y}deg`);
+      tilt.style.setProperty("--memoji-rx", `${-current.y * MAX_TILT_X}deg`);
+      tilt.style.setProperty("--memoji-sx", `${50 - current.x * 35}%`);
+      tilt.style.setProperty("--memoji-sy", `${35 - current.y * 25}%`);
+
+      const settled =
+        Math.abs(target.x - current.x) < 0.001 &&
+        Math.abs(target.y - current.y) < 0.001;
+      rafId = settled ? null : requestAnimationFrame(render);
+    };
+
+    const kick = () => {
+      rafId ??= requestAnimationFrame(render);
+    };
+
+    const onPointerMove = (event: PointerEvent) => {
+      const rect = root.getBoundingClientRect();
+      const reach = Math.max(rect.width * 2.5, 360);
+      const dx = (event.clientX - (rect.left + rect.width / 2)) / reach;
+      const dy = (event.clientY - (rect.top + rect.height / 2)) / reach;
+      target = {
+        x: Math.max(-1, Math.min(1, dx)),
+        y: Math.max(-1, Math.min(1, dy)),
+      };
+      root.style.setProperty("--memoji-sheen", "1");
+      kick();
+    };
+
+    const onPointerLeave = () => {
+      target = { x: 0, y: 0 };
+      root.style.setProperty("--memoji-sheen", "0");
+      kick();
+    };
+
+    const onClick = () => {
+      play(HOP);
+      if (!reduced) {
+        tilt.animate(
+          [
+            { translate: "0 0", scale: "1 1" },
+            { translate: "0 4px", scale: "1.06 0.94", offset: 0.15 },
+            { translate: "0 -22px", scale: "0.96 1.05", offset: 0.45 },
+            { translate: "0 0", scale: "1.03 0.97", offset: 0.8 },
+            { translate: "0 0", scale: "1 1" },
+          ],
+          { duration: 650, easing: "ease-out" },
+        );
+      }
+      if (greetings.length) {
+        bubble.textContent = greetings[greetingIndex % greetings.length];
+        greetingIndex++;
+        bubble.classList.add("is-visible");
+        clearTimeout(bubbleTimer);
+        bubbleTimer = setTimeout(
+          () => bubble.classList.remove("is-visible"),
+          BUBBLE_MS,
+        );
+      }
+    };
+
+    tilt.addEventListener("click", onClick);
+    if (finePointer && !reduced) {
+      window.addEventListener("pointermove", onPointerMove, { passive: true });
+      document.documentElement.addEventListener("pointerleave", onPointerLeave);
+    }
+
+    return () => {
+      tilt.removeEventListener("click", onClick);
+      window.removeEventListener("pointermove", onPointerMove);
+      document.documentElement.removeEventListener(
+        "pointerleave",
+        onPointerLeave,
+      );
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      clearTimeout(bubbleTimer);
+    };
+  }
+
+  document.addEventListener("astro:page-load", () => {
+    dispose?.();
+    const root = document.querySelector<HTMLElement>(".memoji");
+    dispose = root ? initMemoji(root) : null;
+  });
+
+  document.addEventListener("astro:before-swap", () => {
+    dispose?.();
+    dispose = null;
+  });
+</script>

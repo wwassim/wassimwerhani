@@ -66,6 +66,10 @@ export const HEARTBEAT: Tone[] = [0, 0.18].map((at) => ({
   decay: 0.12,
 }));
 
+export const HOP: Tone[] = [
+  { freq: 280, to: 720, type: "sine", peak: 0.08, attack: 0.01, decay: 0.16 },
+];
+
 export const CARD_HOVER: Tone[] = [
   { freq: 1100, to: 500, peak: 0.12, decay: 0.018 },
 ];

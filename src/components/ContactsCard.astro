@@ -7,46 +7,55 @@ const socialLinkClass =
 ---
 
 <Card colSpan="md:col-span-1" rowSpan="md:row-span-4" class="pad-lg">
-  <div class="h-full">
+  <div
+    slot="background"
+    id="pixel-trail-grid"
+    class="absolute inset-0 -z-10 overflow-hidden"
+    aria-hidden="true"
+  >
+  </div>
+  <div class="h-full flex flex-col">
     <header class="flex items-center">
-      <h2 class="text-white text-xl font-bold">
-        Let's start working together!
+      <h2 class="text-white text-xl font-bold m-0">
+        Let's build something together!
       </h2>
     </header>
-    <address class="flex flex-col mt-4">
-      <h2 class="text-darkslate-300">Contact Details</h2>
-      <p class="text-sm break-words">{SITE.links.email}</p>
-      <p>{SITE.location.countryName}</p>
+    <address class="flex flex-col mt-4 not-italic">
+      <h3 class="text-darkslate-300 text-base font-normal m-0">
+        Contact details
+      </h3>
+      <a
+        href={`mailto:${SITE.links.email}`}
+        class={`${socialLinkClass} text-sm break-all`}>{SITE.links.email}</a
+      >
+      <p class="m-0">{SITE.location.city}, {SITE.location.countryName}</p>
     </address>
     <div class="flex flex-col mt-4 w-fit">
-      <h2 class="text-darkslate-300">Find me on</h2>
+      <h3 class="text-darkslate-300 text-base font-normal m-0">Find me on</h3>
       <ul>
         <li>
-          <a href={SITE.links.linkedin} target="_blank" class={socialLinkClass}
-            >Linkedin</a
+          <a
+            href={SITE.links.linkedin}
+            target="_blank"
+            rel="noopener"
+            class={socialLinkClass}>LinkedIn</a
           >
         </li>
         <li>
-          <a href={SITE.links.github} target="_blank" class={socialLinkClass}
-            >Github</a
-          >
-        </li>
-        <li>
-          <a href={SITE.links.medium} target="_blank" class={socialLinkClass}
-            >Medium</a
-          >
-        </li>
-        <li>
-          <a href={SITE.links.dribbble} target="_blank" class={socialLinkClass}
-            >Dribbble</a
-          >
-        </li>
-        <li>
-          <a href={SITE.links.behance} target="_blank" class={socialLinkClass}
-            >Behance</a
+          <a
+            href={SITE.links.github}
+            target="_blank"
+            rel="noopener"
+            class={socialLinkClass}>GitHub</a
           >
         </li>
       </ul>
+    </div>
+    <div class="flex flex-col mt-4 w-fit">
+      <h3 class="text-darkslate-300 text-base font-normal m-0">Résumé</h3>
+      <a href={SITE.links.cv} download class={socialLinkClass}
+        >Download CV (PDF)</a
+      >
     </div>
   </div>
 </Card>

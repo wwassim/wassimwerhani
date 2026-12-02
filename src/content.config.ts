@@ -3,7 +3,7 @@ import { z } from "astro/zod";
 import { glob } from "astro/loaders";
 import { rssSchema } from "@astrojs/rss";
 
-const dataDir = process.env.DEMO === "true" ? "./src/data/demo" : "./src/data";
+const dataDir = "./src/data";
 
 const blog = defineCollection({
   loader: glob({ pattern: "**/[^_]*.md", base: `${dataDir}/blog` }),

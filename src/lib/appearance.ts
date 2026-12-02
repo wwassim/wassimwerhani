@@ -1,4 +1,4 @@
-import { AVATAR_THEMES } from "./avatar-sprite.mjs";
+import { THEMES } from "./themes";
 
 export const STYLES = [
   { id: "default", label: "Default" },
@@ -9,9 +9,7 @@ export const STYLES = [
 
 const named = (ids: string[]) => ids.filter((id) => id !== "default");
 
-const THEME_CLASSES = named(
-  AVATAR_THEMES.map((t: { theme: string }) => t.theme),
-);
+const THEME_CLASSES = named(THEMES.map((t) => t.theme));
 const STYLE_CLASSES = named(STYLES.map((s) => s.id));
 
 export const BORDER_KEY = "cardBorder";

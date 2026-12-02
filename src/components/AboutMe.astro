@@ -1,44 +1,37 @@
 ---
 import Card from "./Card/index.astro";
+import { SITE } from "../site-config";
 
 const stack = [
-  { group: "Languages", items: ["TypeScript", "CSS / SCSS"] },
+  {
+    group: "Languages",
+    items: ["JavaScript", "TypeScript", "Java", "Python", "PHP"],
+  },
   {
     group: "Frontend",
     items: [
       "React",
       "Next.js",
-      "Astro",
-      "Solid.js",
-      "Svelte",
-      "Qwik",
-      "React Native",
-      "Electron",
+      "Redux Toolkit",
+      "HTML / CSS",
+      "Tailwind CSS",
+      "Material UI",
+      "Framer Motion",
     ],
-  },
-  {
-    group: "Styling & motion",
-    items: ["Tailwind", "UnoCSS", "GSAP", "Motion", "Rive", "Three.js"],
   },
   {
     group: "Backend & APIs",
-    items: ["Node.js", "NestJS", "Express", "tRPC", "better-auth"],
+    items: ["Node.js", "Express", "REST APIs", "Socket.io", "JWT auth"],
   },
   {
     group: "Databases",
-    items: ["PostgreSQL", "MongoDB", "Prisma"],
+    items: ["MongoDB", "PostgreSQL", "SQL", "Prisma", "Mongoose"],
   },
   {
-    group: "Design & content",
-    items: [
-      "Figma",
-      "Adobe Illustrator",
-      "Blender",
-      "Strapi",
-      "UX / UI",
-      "SEO",
-    ],
+    group: "Tools & services",
+    items: ["Git", "GitHub", "Stripe", "Sanity", "Vercel", "Netlify"],
   },
+  { group: "Spoken languages", items: SITE.languages },
 ];
 
 const CHIP =
@@ -47,7 +40,7 @@ const CHIP =
 
 <Card
   colSpan="md:col-span-1"
-  rowSpan="md:row-span-6"
+  rowSpan="md:row-span-4 lg:row-span-5"
   title="Stack & tools"
   class="pad-lg"
 >

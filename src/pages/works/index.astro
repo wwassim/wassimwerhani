@@ -22,23 +22,30 @@ if (works.length === 0) return Astro.redirect("/");
 ---
 
 <Layout
-  title={`${SITE.author.fullName} - Works`}
-  description="Selected projects I've designed and built"
+  title={`${SITE.author.fullName} - Projects`}
+  description={`Internship platforms and personal projects built by ${SITE.author.fullName}, full-stack JavaScript developer.`}
 >
   <main class="w-full max-w-3xl mx-auto px-6 py-10 text-white">
     <BackLink href="/" class="mb-8" />
 
-    <h1 class="text-4xl font-bold mb-2">Works</h1>
+    <h1 class="text-4xl font-bold mb-2">Projects</h1>
     <p class="text-darkslate-300 text-sm mb-2">
-      Selected projects I've designed and built.
+      Platforms I built during my internships, plus personal projects where I
+      explore new tools across the stack.
     </p>
     <p class="text-darkslate-300 text-xs italic mb-10">
-      Some projects and details may have been left out for NDA reasons or to
-      keep things simple. I also love exploring and building side projects and
-      experiments, and most of those aren't listed here either. If you'd like my
-      full CV, <a
+      Source code for most of these projects is on <a
+        href={SITE.links.github}
+        target="_blank"
+        rel="noopener"
+        class="underline underline-offset-4 hover:text-white">GitHub</a
+      >. Want the full picture? <a
+        href={SITE.links.cv}
+        download
+        class="underline underline-offset-4 hover:text-white">Download my CV</a
+      > or <a
         href={`mailto:${SITE.links.email}`}
-        class="underline underline-offset-4 hover:text-white">reach out</a
+        class="underline underline-offset-4 hover:text-white">get in touch</a
       >.
     </p>
 
