@@ -8,7 +8,7 @@ import { remarkReadingTime } from "./src/lib/remark-reading-time.mjs";
 
 import { unified } from "@astrojs/markdown-remark";
 
-const envSiteUrl = process.env.SITE_URL ?? "https://wassim-werhani.vercel.app/";
+const envSiteUrl = process.env.SITE_URL ?? "https://wassimwerhani.vercel.app/";
 const site = envSiteUrl.endsWith("/") ? envSiteUrl : `${envSiteUrl}/`;
 const siteNoTrailingSlash = site.endsWith("/") ? site.slice(0, -1) : site;
 
@@ -56,8 +56,26 @@ export default defineConfig({
     },
   ],
   site,
+  devToolbar: {
+    enabled: false,
+  },
+  i18n: {
+    defaultLocale: "en",
+    locales: ["en", "de"],
+    routing: {
+      prefixDefaultLocale: false,
+    },
+  },
   integrations: [
-    sitemap(),
+    sitemap({
+      i18n: {
+        defaultLocale: "en",
+        locales: {
+          en: "en-US",
+          de: "de-DE",
+        },
+      },
+    }),
     robotsTxt({
       sitemap: [
         `${siteNoTrailingSlash}/sitemap-index.xml`,

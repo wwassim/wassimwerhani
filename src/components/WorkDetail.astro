@@ -1,0 +1,29 @@
+---
+import { render } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+import LayoutWork from "../layouts/LayoutWork.astro";
+import { SITE } from "../site-config";
+import { toLocale } from "../i18n";
+import { renderMarkdown } from "../lib/markdown";
+
+type Props = {
+  entry: CollectionEntry<"works">;
+};
+
+const { entry } = Astro.props;
+const locale = toLocale(Astro.currentLocale);
+const { Content } = await render(entry);
+const germanHtml =
+  locale === "de" && entry.data.bodyDe
+    ? renderMarkdown(entry.data.bodyDe)
+    : null;
+const displayTitle =
+  locale === "de" ? (entry.data.titleDe ?? entry.data.title) : entry.data.title;
+---
+
+<LayoutWork
+  title={`${displayTitle} | ${SITE.author.fullName}`}
+  work={entry.data}
+>
+  {germanHtml ? <Fragment set:html={germanHtml} /> : <Content />}
+</LayoutWork>

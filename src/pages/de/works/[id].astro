@@ -1,0 +1,23 @@
+---
+import { getCollection, getEntry } from "astro:content";
+import WorkDetail from "../../../components/WorkDetail.astro";
+import { SITE } from "../../../site-config";
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  if (!SITE.works.detailPages) return [];
+  return (await getCollection("works")).map(({ id }) => ({
+    params: { id },
+  }));
+}
+
+const { id } = Astro.params;
+const entry = id ? await getEntry("works", id) : undefined;
+
+if (!entry) {
+  return Astro.redirect("/de");
+}
+---
+
+<WorkDetail entry={entry} />

@@ -1,67 +1,54 @@
 ---
 import Card from "./Card/index.astro";
+import { toLocale, localizedPath } from "../i18n";
+import { t } from "../i18n/ui";
 
-const experience = [
-  {
-    period: "Jan – Jun 2023",
-    role: "Full-Stack Developer Intern",
-    company: "CRIPE",
-    summary:
-      "Built E-Billetterie, an event ticketing platform with QR-code tickets and real-time chat.",
-    stack: "React · Node.js · Express · MongoDB",
-    href: "/works/e-billetterie",
-  },
-  {
-    period: "Jul – Aug 2022",
-    role: "Web Developer Intern",
-    company: "CNI",
-    summary:
-      "Developed Stagi.Tn, a platform that manages the full internship process.",
-    stack: "PHP · SQL · HTML · CSS",
-    href: "/works/stagi-tn",
-  },
-  {
-    period: "Oct 2021 – Jun 2022",
-    role: "Board Member · Event Manager",
-    company: "LevelUp club",
-    summary: "Planned and managed the club's events as part of its board.",
-  },
-];
+const locale = toLocale(Astro.currentLocale);
+const copy = t(locale);
 ---
 
 <Card
   colSpan="md:col-span-1"
   rowSpan="md:row-span-4"
-  title="Experience"
+  title={copy.experienceTitle}
   class="pad-lg"
 >
   <ol class="timeline flex flex-col gap-4 m-0 p-0 list-none">
     {
-      experience.map(({ period, role, company, summary, stack, href }) => (
-        <li class="timeline-item relative pl-5">
-          <span class="text-3xs uppercase tracking-wider text-darkslate-300">
-            {period}
-          </span>
-          <h3 class="text-base font-bold m-0 leading-snug">
-            {href ? (
-              <a
-                href={href}
-                class="hover:text-primary-400 transition-colors duration-150"
-              >
-                {role} <span class="text-primary-500">@ {company}</span>
-              </a>
-            ) : (
-              <>
-                {role} <span class="text-primary-500">@ {company}</span>
-              </>
-            )}
-          </h3>
-          <p class="text-xs text-darkslate-100 m-0 mt-1 leading-relaxed">
-            {summary}
-          </p>
-          {stack && <p class="text-3xs text-darkslate-300 m-0 mt-1">{stack}</p>}
-        </li>
-      ))
+      copy.experience.map((job) => {
+        const href =
+          "slug" in job && job.slug
+            ? localizedPath(locale, `/works/${job.slug}`)
+            : undefined;
+        return (
+          <li class="timeline-item relative pl-5">
+            <span class="text-3xs uppercase tracking-wider text-darkslate-300">
+              {job.period}
+            </span>
+            <h3 class="text-base font-bold m-0 leading-snug">
+              {href ? (
+                <a
+                  href={href}
+                  class="hover:text-primary-400 transition-colors duration-150"
+                >
+                  {job.role}{" "}
+                  <span class="text-primary-500">@ {job.company}</span>
+                </a>
+              ) : (
+                <>
+                  {job.role}{" "}
+                  <span class="text-primary-500">@ {job.company}</span>
+                </>
+              )}
+            </h3>
+            <p class="text-3xs text-darkslate-300 m-0">{job.place}</p>
+            <p class="text-xs text-darkslate-100 m-0 mt-1 leading-relaxed">
+              {job.summary}
+            </p>
+            <p class="text-3xs text-darkslate-300 m-0 mt-1">{job.stack}</p>
+          </li>
+        );
+      })
     }
   </ol>
 </Card>

@@ -4,6 +4,8 @@ import type { CollectionEntry } from "astro:content";
 import BackLink from "../components/BackLink.astro";
 import { formatWorkYears } from "../lib/helpers";
 import BasicLayout from "./BasicLayout.astro";
+import { toLocale, localizedPath } from "../i18n";
+import { t } from "../i18n/ui";
 
 type Props = {
   title: string;
@@ -11,6 +13,14 @@ type Props = {
 };
 
 const { title, work } = Astro.props;
+const locale = toLocale(Astro.currentLocale);
+const copy = t(locale);
+const display = {
+  title: locale === "de" ? (work.titleDe ?? work.title) : work.title,
+  description:
+    locale === "de" ? (work.descriptionDe ?? work.description) : work.description,
+  role: locale === "de" ? (work.roleDe ?? work.role) : work.role,
+};
 
 const CHIP =
   "text-2xs px-2 py-0.5 rounded-full border border-darkslate-400 text-darkslate-100";
@@ -18,28 +28,32 @@ const LINK =
   "text-sm text-darkslate-100 underline underline-offset-4 hover:text-white";
 ---
 
-<BasicLayout description={work.description} page="work" title={title}>
+<BasicLayout description={display.description} page="work" title={title}>
   <main class="mx-auto max-w-3xl w-full p-8 text-neutral-100">
-    <BackLink href="/works" class="mb-8" />
+    <BackLink
+      href={localizedPath(locale, "/works")}
+      label={copy.back}
+      class="mb-8"
+    />
     <header class="my-10 flex flex-col gap-4">
-      <h1 class="text-5xl font-semibold m-0">{work.title}</h1>
-      <p class="text-darkslate-100 m-0">{work.description}</p>
+      <h1 class="text-5xl font-semibold m-0">{display.title}</h1>
+      <p class="text-darkslate-100 m-0">{display.description}</p>
       <div
         class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-gray-500"
       >
-        <span>{formatWorkYears(work)}</span>
-        {work.role && <span>{work.role}</span>}
+        <span>{formatWorkYears(work, locale)}</span>
+        {display.role && <span>{display.role}</span>}
         {
           work.url && (
             <a href={work.url} target="_blank" rel="noopener" class={LINK}>
-              Live ↗
+              {copy.live} ↗
             </a>
           )
         }
         {
           work.repo && (
             <a href={work.repo} target="_blank" rel="noopener" class={LINK}>
-              Source ↗
+              {copy.source} ↗
             </a>
           )
         }

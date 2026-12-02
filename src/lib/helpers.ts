@@ -7,25 +7,28 @@ export function formatTimeTo12H(date: Date): string {
     hour: "numeric",
     minute: "2-digit",
     hour12: true,
-    timeZone: "Europe/Rome",
+    timeZone: "Europe/Berlin",
   };
 
   return new Intl.DateTimeFormat("en-US", options).format(date);
 }
-export function formatDate(date: Date): string {
-  return date.toLocaleDateString("en-US", {
+export function formatDate(date: Date, locale: "en" | "de" = "en"): string {
+  return date.toLocaleDateString(locale === "de" ? "de-DE" : "en-US", {
     year: "numeric",
     month: "long",
     day: "numeric",
   });
 }
 
-export function formatWorkYears(work: {
-  year: number;
-  endYear?: number;
-  current?: boolean;
-}): string {
-  if (work.current) return `${work.year} – Now`;
+export function formatWorkYears(
+  work: {
+    year: number;
+    endYear?: number;
+    current?: boolean;
+  },
+  locale: "en" | "de" = "en",
+): string {
+  if (work.current) return `${work.year} – ${locale === "de" ? "heute" : "Now"}`;
   if (work.endYear && work.endYear !== work.year)
     return `${work.year} – ${work.endYear}`;
   return String(work.year);

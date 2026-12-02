@@ -1,0 +1,19 @@
+---
+import { toLocale, stripLocale, localizedPath } from "../i18n";
+import { t } from "../i18n/ui";
+
+const locale = toLocale(Astro.currentLocale);
+const copy = t(locale);
+const path = stripLocale(Astro.url.pathname);
+const nextLocale = locale === "en" ? "de" : "en";
+const href = localizedPath(nextLocale, path);
+---
+
+<a
+  href={href}
+  aria-label={copy.switchLabel}
+  title={copy.switchTo}
+  class="chrome--ns w-9 h-9 flex items-center justify-center rounded-lg bg-darkslate-500 border border-darkslate-400 hover:border-primary-500 transition-all duration-200 text-white shadow-lg text-3xs font-bold tracking-wide"
+>
+  {nextLocale.toUpperCase()}
+</a>

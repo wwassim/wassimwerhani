@@ -6,7 +6,18 @@ import { Font } from "astro:assets";
 import { SITE } from "../site-config";
 import GridTransition from "../components/GridTransition.astro";
 import StylePanel from "../components/StylePanel.astro";
+import LanguageSwitcher from "../components/LanguageSwitcher.astro";
 import { BUTTON_FRAME, cssVars } from "../lib/nine-slice";
+import { toLocale, stripLocale, localizedPath } from "../i18n";
+import { t } from "../i18n/ui";
+
+const locale = toLocale(Astro.currentLocale);
+const copy = t(locale);
+const path = stripLocale(Astro.url.pathname);
+const enUrl = new URL(localizedPath("en", path), Astro.site ?? Astro.url.origin)
+  .href;
+const deUrl = new URL(localizedPath("de", path), Astro.site ?? Astro.url.origin)
+  .href;
 
 const buttonFrameVars = `:root{${cssVars(BUTTON_FRAME)}}`;
 
@@ -40,7 +51,8 @@ const schema =
         email: `mailto:${SITE.links.email}`,
         sameAs: [SITE.links.linkedin, SITE.links.github],
         image: `${Astro.url.origin}/og-image.png`,
-        jobTitle: SITE.author.jobTitle,
+        jobTitle: copy.jobTitle,
+        telephone: SITE.links.phone,
         knowsAbout: [
           "JavaScript",
           "TypeScript",
@@ -50,21 +62,28 @@ const schema =
           "Express",
           "MongoDB",
           "PostgreSQL",
+          "AWS",
+          "Docker",
           "Full-Stack Web Development",
         ],
         alumniOf: [
           {
             "@type": "CollegeOrUniversity",
-            name: "Higher Institute of Computer Science of Ariana (ISI)",
+            name: "TEKUP Tunis",
           },
           {
             "@type": "CollegeOrUniversity",
-            name: "Higher Institute of Technological Studies of Kelibia (ISET)",
+            name: "Philipps-Universität Marburg",
           },
         ],
+        worksFor: {
+          "@type": "Organization",
+          name: "Esperoo",
+        },
         address: {
           "@type": "PostalAddress",
           addressLocality: SITE.location.city,
+          addressRegion: SITE.location.region,
           addressCountry: SITE.location.countryCode,
         },
         nationality: {
@@ -102,7 +121,7 @@ const schema =
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={copy.htmlLang}>
   <head>
     <meta charset="UTF-8" />
     <Font cssVariable="--font-cabinet-grotesk" preload />
@@ -127,7 +146,7 @@ const schema =
     <meta name="author" content={SITE.author.fullName} />
     <meta
       name="keywords"
-      content={`${SITE.author.fullName}, full stack developer, JavaScript developer, web developer, React, Next.js, Node.js, Express, MongoDB, PostgreSQL, TypeScript, ${SITE.location.countryName}`}
+      content={`${SITE.author.fullName}, ${copy.jobTitle}, JavaScript, TypeScript, React, Next.js, Node.js, Express, MongoDB, PostgreSQL, AWS, ${SITE.location.city}, ${SITE.location.countryName}`}
     />
     <meta
       content={page === "blog" ? "article" : "website"}
@@ -137,7 +156,14 @@ const schema =
     <meta content={description} property="og:description" />
     <meta content={Astro.url.origin} property="og:url" />
     <meta property="og:site_name" content={SITE.author.fullName} />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content={copy.ogLocale} />
+    <meta
+      property="og:locale:alternate"
+      content={locale === "de" ? "en_US" : "de_DE"}
+    />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="de" href={deUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
     <meta
       content={image || `${Astro.url.origin}/og-image.png`}
       property="og:image"
@@ -179,6 +205,7 @@ const schema =
     {
       !hideSoundToggle && (
         <div class="fixed bottom-4 right-4 md:bottom-6 z-50 flex flex-col items-center gap-2">
+          <LanguageSwitcher />
           <StylePanel />
           <button
             id="sound-toggle"
@@ -280,7 +307,7 @@ const schema =
   if (typeof document !== "undefined") {
     document.addEventListener("astro:page-load", () => {
       const path = normalizePathname(window.location.pathname);
-      if (path !== "/") {
+      if (path !== "/" && path !== "/de") {
         sessionStorage.setItem(PORTFOLIO_HAS_VISITED_NON_HOME_KEY, "1");
       }
 

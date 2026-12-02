@@ -1,14 +1,27 @@
 ---
 title: CarHub
+titleDe: CarHub
 description: A car showcase app that lets users search and filter real vehicle data pulled from a third-party API.
+descriptionDe: Eine Auto-Showcase-App, in der Nutzer echte Fahrzeugdaten aus einer Drittanbieter-API suchen und filtern können.
 year: 2023
 role: Front-end development
+roleDe: Frontend-Entwicklung
 stack: [Next.js, TypeScript, Tailwind CSS, Headless UI, RapidAPI]
 cover: ../../assets/works/carhub.webp
 url: https://cars-showcase-gray.vercel.app/
 repo: https://github.com/wwassim/cars_showcase
 personal: true
-order: 2
+order: 13
+bodyDe: |
+  ## Überblick
+
+  CarHub zeigt Autos anhand einer Fahrzeugdaten-API von **RapidAPI** als durchsuchbare, filterbare Karten.
+
+  ## Highlights
+
+  - Suche nach Hersteller und Modell sowie Filter für Kraftstoffart und Jahr.
+  - Detail-Dialoge und eigene Combobox-/Listbox-Steuerelemente mit Headless UI.
+  - Server-seitiges Datenladen mit Next.js und einer typisierten API-Schicht in TypeScript.
 ---
 
 ## Overview

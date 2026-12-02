@@ -5,15 +5,16 @@ import Pulse from "./Pulse.astro";
 import Memoji from "./Memoji.astro";
 import { Icon } from "astro-icon/components";
 import { SITE } from "../site-config";
+import { toLocale } from "../i18n";
+import { t } from "../i18n/ui";
+
+const locale = toLocale(Astro.currentLocale);
+const copy = t(locale);
 
 const socials = [
-  { href: SITE.links.github, icon: "pixel-github", label: "GitHub profile" },
-  {
-    href: SITE.links.linkedin,
-    icon: "pixel-linkedin",
-    label: "LinkedIn profile",
-  },
-  { href: `mailto:${SITE.links.email}`, icon: "pixel-mail", label: "Email me" },
+  { href: SITE.links.github, icon: "pixel-github", label: copy.github },
+  { href: SITE.links.linkedin, icon: "pixel-linkedin", label: copy.linkedin },
+  { href: `mailto:${SITE.links.email}`, icon: "pixel-mail", label: copy.emailMe },
 ];
 ---
 
@@ -28,37 +29,36 @@ const socials = [
     <div class="flex flex-col justify-between gap-5 flex-1 min-w-0">
       <div class="flex flex-col">
         <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <h6 class="text-sm font-light m-0 text-darkslate-300">welcome</h6>
+          <h6 class="text-sm font-light m-0 text-darkslate-300">
+            {copy.welcome}
+          </h6>
           <span
             class="inline-flex items-center gap-2 text-3xs uppercase tracking-wider rounded-full border border-darkslate-400 px-2.5 py-1 text-darkslate-100"
           >
             <Pulse />
-            Open to new opportunities
+            {copy.badge}
           </span>
         </div>
 
         <h1
           class="mt-3 mb-0 text-3xl md:text-4xl font-bold leading-tight tracking-tight"
         >
-          Hi, I'm <span class="text-primary-500">{SITE.author.fullName}</span>
+          {copy.hello}{" "}
+          <span class="text-primary-500">{SITE.author.fullName}</span>
         </h1>
         <p class="mt-1 mb-0 text-lg font-medium text-darkslate-100">
-          {SITE.author.jobTitle}
+          {copy.jobTitle}
         </p>
 
         <div class="mt-4 flex flex-col gap-2 font-light text-base">
-          <p class="m-0">
-            I build fast, responsive web applications end to end, from{" "}
-            <b>React</b> and <b>Next.js</b> interfaces to <b>Node.js</b> and{
-              " "
-            }
-            <b>Express</b> APIs backed by MongoDB or PostgreSQL.
-          </p>
-          <p class="m-0">
-            Through internships at <b>CRIPE</b> and <b>CNI</b> I've shipped complete
-            platforms, including a real-time event ticketing system. Quick learner,
-            team player. Have a project or a role in mind? Let's talk.
-          </p>
+          <p class="m-0" set:html={copy.intro1.replace(
+            /(React|Next\.js|TypeScript|Node\.js|Express|MongoDB|PostgreSQL)/g,
+            "<b>$1</b>",
+          )} />
+          <p class="m-0" set:html={copy.intro2.replace(
+            /(Esperoo|Philipps-Universität Marburg|TEKUP Tunis)/g,
+            "<b>$1</b>",
+          )} />
         </div>
       </div>
 
@@ -78,11 +78,11 @@ const socials = [
             </a>
           ))
         }
-        <a href={SITE.links.cv} download aria-label="Download my résumé (PDF)">
+        <a href={SITE.links.cv} download aria-label={copy.downloadCv}>
           <Button tabindex="-1">
             <span class="flex items-center gap-2 text-base">
               <Icon name="pixel-download" />
-              Résumé
+              {copy.resume}
             </span>
           </Button>
         </a>
@@ -92,10 +92,7 @@ const socials = [
     <div
       class="flex flex-col items-center shrink-0 md:px-4 lg:px-8 pt-2 md:pt-0"
     >
-      <Memoji
-        label={`3D memoji of ${SITE.author.firstName}`}
-        greetings={["Marhba!", "Hello!", "Bonjour !", "Hallo!"]}
-      />
+      <Memoji label={copy.memoji} greetings={[...copy.greetings]} />
     </div>
   </div>
 </Card>

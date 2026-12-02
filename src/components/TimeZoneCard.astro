@@ -2,6 +2,13 @@
 import { getCurrentTimeInTimezone, formatTimeTo12H } from "../lib/helpers";
 import Card from "./Card/index.astro";
 import { SITE } from "../site-config";
+import { toLocale } from "../i18n";
+import { t } from "../i18n/ui";
+
+const locale = toLocale(Astro.currentLocale);
+const copy = t(locale);
+const country =
+  locale === "de" ? SITE.location.countryNameDe : SITE.location.countryName;
 
 const homeTzAbbr =
   new Intl.DateTimeFormat("en-US", {
@@ -74,12 +81,16 @@ const homeTzAbbr =
     if (diff > 720) diff -= 1440;
     if (diff < -720) diff += 1440;
 
-    if (diff === 0) return "same timezone";
+    const card = document.getElementById("timezone-card");
+    const same = card?.dataset.sameTz || "same timezone";
+    const ahead = card?.dataset.ahead || "ahead of you";
+    const behind = card?.dataset.behind || "behind you";
+    if (diff === 0) return same;
     const abs = Math.abs(diff);
     const h = Math.floor(abs / 60);
     const m = abs % 60;
     const label = m > 0 ? `${h}h ${m}m` : `${h}h`;
-    return diff > 0 ? `${label} ahead of you` : `${label} behind you`;
+    return diff > 0 ? `${label} ${ahead}` : `${label} ${behind}`;
   }
 
   let homeTimeDisplay: HTMLElement | null = null;
@@ -162,7 +173,13 @@ const homeTzAbbr =
   padding="p-4"
   nsPadY="1rem"
 >
-  <div class="flex flex-col h-full justify-center gap-0">
+  <div
+    id="timezone-card"
+    class="flex flex-col h-full justify-center gap-0"
+    data-same-tz={copy.sameTimezone}
+    data-ahead={copy.aheadOfYou}
+    data-behind={copy.behindYou}
+  >
     <!-- My time -->
     <div
       class="flex flex-col gap-0 md:flex-1 md:items-center md:justify-center lg:flex-none lg:items-start lg:justify-start"
@@ -173,8 +190,9 @@ const homeTzAbbr =
         ></span>
         <span
           class="text-3xs font-medium uppercase tracking-widest text-darkslate-300"
-          >in {SITE.location.countryName}</span
         >
+          {copy.inCountry}
+        </span>
         <button
           id="formatToggle"
           class="text-4xs font-medium uppercase tracking-widest text-darkslate-300 hover:text-white border border-darkslate-400 hover:border-darkslate-200 rounded px-1.5 leading-[13px] transition-colors"
@@ -194,7 +212,7 @@ const homeTzAbbr =
           >{homeTzAbbr}</span
         >
         <span class="opacity-40">·</span>
-        <span>{SITE.location.countryName}</span>
+        <span>{country}</span>
       </div>
     </div>
 
@@ -215,8 +233,9 @@ const homeTzAbbr =
     >
       <span
         class="text-3xs font-medium uppercase tracking-widest text-darkslate-300"
-        >where you are</span
       >
+        {copy.whereYouAre}
+      </span>
       <time
         datetime=""
         id="visitorTimeDisplay"

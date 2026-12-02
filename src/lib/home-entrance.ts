@@ -6,7 +6,8 @@ const STAGGER_MS = 35;
 
 export function initHomeEntrance(): void {
   const run = () => {
-    if (normalizePathname(window.location.pathname) !== "/") return;
+    const path = normalizePathname(window.location.pathname);
+    if (path !== "/" && path !== "/de") return;
     if (prefersReducedMotion()) return;
 
     document.querySelectorAll<HTMLElement>(".card").forEach((card, index) => {

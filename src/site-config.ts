@@ -1,4 +1,4 @@
-export const DOMAIN = "wassim-werhani.vercel.app";
+export const DOMAIN = "wassimwerhani.vercel.app";
 
 export const SITE = {
   site: {
@@ -10,23 +10,76 @@ export const SITE = {
     lastName: "Werhani",
     fullName: "Wassim Werhani",
     shortName: "Wassim",
-    jobTitle: "Full-Stack JavaScript Developer",
+    jobTitle: "Full Stack Web Developer",
   },
   location: {
-    city: "Ben Arous",
-    countryName: "Tunisia",
-    countryCode: "TN",
-    timezone: "Africa/Tunis",
+    city: "Marburg",
+    region: "Hessen",
+    countryName: "Germany",
+    countryNameDe: "Deutschland",
+    countryCode: "DE",
+    timezone: "Europe/Berlin",
   },
   links: {
     github: "https://github.com/wwassim",
-    linkedin: "https://www.linkedin.com/in/werhani-wassim-8bb8411a4/",
+    linkedin: "https://www.linkedin.com/in/werhani-wassim/",
     email: "werhaniwassim7@gmail.com",
-    cv: "/WASSIM_WERHANI_CV.pdf",
+    phone: "+4915510946674",
+    phoneLabel: "+49 1551 0946674",
+    cv: "/Wassim_Werhani.pdf",
   },
-  languages: ["Arabic", "English", "French", "German"],
+  languages: [
+    { name: "English", nameDe: "Englisch", level: "C1" },
+    { name: "French", nameDe: "Französisch", level: "B2" },
+    { name: "German", nameDe: "Deutsch", level: "B1" },
+  ],
+  stack: {
+    languages: [
+      "JavaScript",
+      "TypeScript",
+      "Python",
+      "PHP",
+      "SQL",
+      "React",
+      "Next.js",
+      "HTML5",
+      "CSS3",
+      "Tailwind CSS",
+      "Bootstrap",
+    ],
+    backend: [
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "MySQL",
+      "MongoDB",
+      "Redis",
+      "Strapi",
+      "Sanity",
+    ],
+    devops: [
+      "Docker",
+      "Kubernetes",
+      "GitHub Actions",
+      "GitLab CI",
+      "AWS",
+      "Grafana",
+      "Prometheus",
+      "Sentry",
+    ],
+    testing: [
+      "Jest",
+      "Playwright",
+      "SonarQube",
+      "Postman",
+      "Swagger / OpenAPI",
+      "Jira",
+      "Trello",
+      "Git / GitHub",
+    ],
+  },
   works: {
-    detailPages: true, // case study page per work at /works/<id>
+    detailPages: true,
     descriptions: true,
   },
 };
