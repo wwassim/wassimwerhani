@@ -44,8 +44,8 @@ const { id, class: className, label, greetings = [] } = Astro.props;
     --memoji-height: 200px;
     position: relative;
     height: var(--memoji-height);
-    aspect-ratio: 1 / 1;
-    perspective: 640px;
+    aspect-ratio: 830 / 978;
+    perspective: 900px;
     transform-style: preserve-3d;
     animation: memoji-enter 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) both paused;
   }
@@ -246,8 +246,8 @@ const { id, class: className, label, greetings = [] } = Astro.props;
   import { prefersReducedMotion } from "../lib/motion-gate";
   import { HOP, play } from "../lib/sound";
 
-  const MAX_TILT_X = 14;
-  const MAX_TILT_Y = 22;
+  const MAX_TILT_X = 10;
+  const MAX_TILT_Y = 0;
   const EASE = 0.12;
   const BUBBLE_MS = 1600;
 
@@ -269,9 +269,9 @@ const { id, class: className, label, greetings = [] } = Astro.props;
     const render = () => {
       current.x += (target.x - current.x) * EASE;
       current.y += (target.y - current.y) * EASE;
-      tilt.style.setProperty("--memoji-ry", `${current.x * MAX_TILT_Y}deg`);
+      tilt.style.setProperty("--memoji-ry", "0deg");
       tilt.style.setProperty("--memoji-rx", `${-current.y * MAX_TILT_X}deg`);
-      tilt.style.setProperty("--memoji-sx", `${50 - current.x * 35}%`);
+      tilt.style.setProperty("--memoji-sx", "50%");
       tilt.style.setProperty("--memoji-sy", `${35 - current.y * 25}%`);
 
       const settled =
@@ -290,7 +290,7 @@ const { id, class: className, label, greetings = [] } = Astro.props;
       const dx = (event.clientX - (rect.left + rect.width / 2)) / reach;
       const dy = (event.clientY - (rect.top + rect.height / 2)) / reach;
       target = {
-        x: Math.max(-1, Math.min(1, dx)),
+        x: 0,
         y: Math.max(-1, Math.min(1, dy)),
       };
       root.style.setProperty("--memoji-sheen", "1");
